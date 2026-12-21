@@ -115,7 +115,7 @@ class Attention(nn.Module):
                 mask = torch.ones((1, T_k), dtype=torch.bool, device=q.device)
             else:
                 pos_q = torch.arange(start_pos, start_pos + T_q, device=q.device)[:, None]
-                pos_k = torch.arange(T_k, device=k.device)[:, None]
+                pos_k = torch.arange(T_k, device=k.device)[None, :]
                 mask = pos_k <= pos_q
 
             with torch.autocast(device_type=q.device.type, enabled=False):
